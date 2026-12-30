@@ -36,6 +36,8 @@ def main():
         elif args.command == "history":
             print(json.dumps(asdict(reports.history(db, args.limit, args.cursor))))
         elif args.command == "export":
+            if hasattr(sys.stdout, "reconfigure"):
+                sys.stdout.reconfigure(newline="")
             reports.write_export(db, sys.stdout)
         elif args.command == "summary":
             print(json.dumps(reports.summary(db)))
